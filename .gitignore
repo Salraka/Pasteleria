@@ -1,0 +1,6 @@
+# Excluir archivos de variables de entorno
+**/.env
+**/.env.*
+
+# Permitir archivos de ejemplo
+!**/.env.example

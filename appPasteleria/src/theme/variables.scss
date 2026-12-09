@@ -1,0 +1,160 @@
+// Tema de Dulce Encanto. Todo el aspecto sale de las variables de este archivo:
+// cambia aquí un color, una fuente o un espacio y se actualizan todas las pantallas.
+// Los valores de :root son el modo claro; el bloque @media (prefers-color-scheme: dark)
+// del final redefine los que cambian en modo oscuro.
+// Paleta: rosa pastel #F4B8C5, rosa oscuro #C76D85, crema #FFF5E9, chocolate #6B4226, blanco, beige #EAD7C3.
+
+:root {
+  color-scheme: light dark;
+
+  // --- Paleta -------------------------------------------------------------------
+  --app-rosa: #f4b8c5;            // rosa pastel: fondos suaves, chips, banner
+  --app-rosa-oscuro: #c76d85;     // acento: encabezado, botones y botón flotante
+  --app-crema: #fff5e9;           // fondo de pantalla
+  --app-chocolate: #6b4226;       // títulos y texto destacado
+  --app-beige: #ead7c3;           // bordes y separadores
+
+  --app-accent: var(--app-rosa-oscuro);
+  --app-accent-strong: #ad5670;   // acento al presionar
+  --app-accent-text: #a4506a;     // acento usado como TEXTO (contraste suficiente sobre crema)
+  --app-accent-soft: #fbe3e9;     // fondo suave de chips
+  --app-on-accent: #ffffff;
+  --app-bg: var(--app-crema);
+  --app-surface: #ffffff;         // tarjetas, campos y pie
+  --app-text: #3d2616;            // texto principal (chocolate oscuro)
+  --app-title: var(--app-chocolate);
+  --app-text-muted: #7d6656;
+  --app-text-disabled: #8f7d70;
+  --app-border: var(--app-beige);
+  --app-danger: #c0392b;
+  --app-success: #2e7d55;
+  --app-warning: #b9770e;
+  --app-shadow: 0 4px 16px rgba(107, 66, 38, 0.1);
+  --app-fab-shadow: 0 6px 18px rgba(199, 109, 133, 0.45);
+
+  // Colores de los estados de un pedido (fondo y texto de la etiqueta).
+  --estado-pendiente-bg: #fdf0d5;      --estado-pendiente: #8a5a00;
+  --estado-preparacion-bg: #e3ecfb;    --estado-preparacion: #2c5aa0;
+  --estado-listo-bg: #efe3f8;          --estado-listo: #6b3fa0;
+  --estado-entregado-bg: #ddf2e6;      --estado-entregado: #23704a;
+  --estado-cancelado-bg: #f8dfdc;      --estado-cancelado: #a3271b;
+
+  // --- Tipografía ---------------------------------------------------------------
+  --app-font: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --app-font-title: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --app-font-size: 1rem;
+  --app-font-size-small: 0.875rem;
+  --app-font-size-title: 1.25rem;
+
+  // --- Espaciado y forma --------------------------------------------------------
+  --app-space-1: 4px;
+  --app-space-2: 8px;
+  --app-space-3: 16px;
+  --app-space-4: 24px;
+  --app-radius: 20px;          // tarjetas
+  --app-radius-field: 14px;    // campos de formulario
+  --app-radius-pill: 999px;    // botones y etiquetas
+  --app-content-max-width: 720px;
+  --app-wide-max-width: 1100px; // catálogo e inicio en escritorio
+
+  // --- Variables de Ionic conectadas a la paleta ---------------------------------
+  --ion-font-family: var(--app-font);
+  --ion-background-color: var(--app-bg);
+  --ion-background-color-rgb: 255, 245, 233;
+  --ion-text-color: var(--app-text);
+  --ion-text-color-rgb: 61, 38, 22;
+  --ion-border-color: var(--app-border);
+  --ion-item-background: var(--app-surface);
+  --ion-toolbar-background: var(--app-accent);
+  --ion-toolbar-color: var(--app-on-accent);
+
+  --ion-color-primary: #c76d85;
+  --ion-color-primary-rgb: 199, 109, 133;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #af6075;
+  --ion-color-primary-tint: #cd7c91;
+
+  --ion-color-secondary: #6b4226;
+  --ion-color-secondary-rgb: 107, 66, 38;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #5e3a21;
+  --ion-color-secondary-tint: #7a553c;
+
+  --ion-color-danger: #c0392b;
+  --ion-color-danger-rgb: 192, 57, 43;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #a93226;
+  --ion-color-danger-tint: #c64d40;
+
+  --ion-color-success: #2e7d55;
+  --ion-color-success-rgb: 46, 125, 85;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e4b;
+  --ion-color-success-tint: #438a66;
+}
+
+// --- Modo oscuro ------------------------------------------------------------------
+// Ionic trae su propia paleta oscura (global.scss importa dark.system.css) con la misma
+// condición. Aquí solo se redefinen los colores propios de la app. Los selectores
+// :root.md y :root.ios igualan la especificidad de la paleta de Ionic.
+@media (prefers-color-scheme: dark) {
+  :root,
+  :root.md,
+  :root.ios {
+    --app-accent: #b45d76;
+    --app-accent-strong: #9d4e65;
+    --app-accent-text: #f4b8c5;
+    --app-accent-soft: #4a2a33;
+    --app-bg: #1c1411;
+    --app-surface: #2a1f1a;
+    --app-text: #f6ebe2;
+    --app-title: #f4d9c6;
+    --app-text-muted: #c4b2a5;
+    --app-text-disabled: #9c8a7e;
+    --app-border: #4a3a30;
+    --app-danger: #f1948a;
+    --app-success: #7dcea0;
+    --app-warning: #f5c26b;
+    --app-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --app-fab-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+
+    --estado-pendiente-bg: #4a3a12;    --estado-pendiente: #f5d27a;
+    --estado-preparacion-bg: #1f3352;  --estado-preparacion: #9cc2f5;
+    --estado-listo-bg: #3a2752;        --estado-listo: #d0b3f0;
+    --estado-entregado-bg: #1d3d2c;    --estado-entregado: #8fdcb1;
+    --estado-cancelado-bg: #4d2420;    --estado-cancelado: #f3a69c;
+
+    --ion-background-color: var(--app-bg);
+    --ion-background-color-rgb: 28, 20, 17;
+    --ion-text-color: var(--app-text);
+    --ion-text-color-rgb: 246, 235, 226;
+    --ion-item-background: var(--app-surface);
+    --ion-toolbar-background: var(--app-accent);
+    --ion-toolbar-color: var(--app-on-accent);
+
+    --ion-color-primary: #f4b8c5;
+    --ion-color-primary-rgb: 244, 184, 197;
+    --ion-color-primary-contrast: #2a1f1a;
+    --ion-color-primary-contrast-rgb: 42, 31, 26;
+    --ion-color-primary-shade: #d7a2ad;
+    --ion-color-primary-tint: #f5bfcb;
+
+    --ion-color-danger: #f1948a;
+    --ion-color-danger-rgb: 241, 148, 138;
+    --ion-color-danger-contrast: #000000;
+    --ion-color-danger-contrast-rgb: 0, 0, 0;
+    --ion-color-danger-shade: #d48279;
+    --ion-color-danger-tint: #f29f96;
+
+    --ion-color-success: #7dcea0;
+    --ion-color-success-rgb: 125, 206, 160;
+    --ion-color-success-contrast: #000000;
+    --ion-color-success-contrast-rgb: 0, 0, 0;
+    --ion-color-success-shade: #6eb58d;
+    --ion-color-success-tint: #8ad3aa;
+  }
+}

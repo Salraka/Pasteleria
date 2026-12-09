@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container-ancho">
+    <ion-searchbar
+      class="app-buscador"
+      placeholder="Buscar por nombre, código o descripción"
+      [(ngModel)]="buscar"
+      [debounce]="400"
+      (ionInput)="filtrar()"
+    ></ion-searchbar>
+
+    <!-- Filtro por categoría -->
+    <div class="fila-filtros" role="group" aria-label="Filtrar por categoría">
+      <button type="button" class="filtro" [class.activo]="categoriaId === null" (click)="elegirCategoria(null)">Todas</button>
+      @for (cat of categorias(); track cat.id) {
+        <button type="button" class="filtro" [class.activo]="categoriaId === cat.id" (click)="elegirCategoria(cat.id)">{{ cat.nombre }}</button>
+      }
+    </div>
+
+    <!-- Filtro por estado -->
+    <div class="fila-filtros" role="group" aria-label="Filtrar por estado">
+      @for (e of estados; track e) {
+        <button type="button" class="filtro" [class.activo]="estado === e" (click)="elegirEstado(e)">{{ e | textoEstado }}</button>
+      }
+    </div>
+
+    @if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar(1)">Reintentar</ion-button>
+      </div>
+    } @else if (!cargando() && items().length === 0) {
+      <p class="app-state">No hay productos con esos filtros.</p>
+    }
+
+    <div class="app-grid">
+      @for (producto of items(); track producto.id) {
+        <article class="producto-card" (click)="editar(producto)">
+          <img appRespaldo [src]="producto.imagen | imagen" [alt]="producto.nombre" />
+          <span class="estado-chip" [class]="'estado-' + producto.estado">{{ producto.estado | textoEstado }}</span>
+          <div class="cuerpo">
+            <h3>{{ producto.nombre }}</h3>
+            <small>{{ producto.categoria?.nombre }} · {{ producto.codigo }}</small>
+            <div class="pie-card">
+              <span class="precio">{{ producto.precio | currency: 'MXN' : 'symbol-narrow' }}</span>
+              <small>{{ producto.existencias }} disp.</small>
+            </div>
+          </div>
+          <div class="acciones">
+            <ion-button fill="clear" size="small" (click)="ajustarExistencias(producto, $event)">
+              <ion-icon slot="start" name="cube-outline"></ion-icon> Existencias
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" aria-label="Eliminar producto" (click)="confirmarBorrado(producto, $event)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/productos/nuevo" aria-label="Nuevo producto">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-paginador [pagination]="pagination()" [cargando]="cargando()" (anterior)="anterior()" (siguiente)="siguiente()" />

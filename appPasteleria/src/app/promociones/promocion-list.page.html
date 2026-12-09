@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Promociones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container-ancho">
+    <ion-segment class="app-segmento" [(ngModel)]="vista" (ionChange)="filtrar()">
+      <ion-segment-button value="todas">Todas</ion-segment-button>
+      <ion-segment-button value="vigentes">Vigentes hoy</ion-segment-button>
+    </ion-segment>
+
+    @if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar(1)">Reintentar</ion-button>
+      </div>
+    } @else if (!cargando() && items().length === 0) {
+      <p class="app-state">No hay promociones registradas.</p>
+    }
+
+    <div class="app-grid">
+      @for (promo of items(); track promo.id) {
+        <article class="producto-card" [class.inactiva]="!promo.vigente" [routerLink]="['/promociones', promo.id, 'editar']">
+          <img appRespaldo [src]="promo.imagen | imagen" [alt]="promo.titulo" />
+          <span class="descuento">-{{ promo.descuento }}%</span>
+          <span class="estado-chip" [class]="promo.vigente ? 'estado-entregado' : 'estado-descontinuado'">
+            {{ promo.vigente ? 'Vigente' : promo.activa ? 'Fuera de fechas' : 'Inactiva' }}
+          </span>
+          <div class="cuerpo">
+            <h3>{{ promo.titulo }}</h3>
+            <small>{{ promo.descripcion }}</small>
+            <small>Del {{ promo.fecha_inicio }} al {{ promo.fecha_fin }}</small>
+          </div>
+          <div class="acciones">
+            <ion-button fill="clear" size="small" [routerLink]="['/promociones', promo.id, 'editar']">
+              <ion-icon slot="start" name="create-outline"></ion-icon> Editar
+            </ion-button>
+            <ion-button fill="clear" size="small" color="danger" aria-label="Eliminar promoción" (click)="confirmarBorrado(promo, $event)">
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/promociones/nuevo" aria-label="Nueva promoción">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-paginador [pagination]="pagination()" [cargando]="cargando()" (anterior)="anterior()" (siguiente)="siguiente()" />

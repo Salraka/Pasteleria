@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cheesecake">
+  <defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF5E9"/><stop offset="1" stop-color="#EAD7C3"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#f)"/>
+  <circle cx="330" cy="70" r="50" fill="#F4B8C5" opacity=".3"/>
+  <ellipse cx="200" cy="245" rx="150" ry="22" fill="#FFFFFF"/>
+  <!-- rebanada -->
+  <path d="M80 210 L320 170 L320 225 L80 240z" fill="#C89A6B"/>
+  <path d="M80 175 L320 120 L320 175 L80 215z" fill="#FCEFD3"/>
+  <path d="M80 165 L320 108 L320 124 L80 180z" fill="#F7E3B5"/>
+  <!-- cobertura de frutos rojos -->
+  <path d="M80 165 L320 108 q-8 16 -20 6 q-10 18 -24 6 q-10 14 -22 4 q-12 18 -26 6 q-10 14 -24 4 q-12 16 -26 4 q-10 14 -24 4 q-12 16 -26 6 q-10 14 -28 18z" fill="#B3203C"/>
+  <g fill="#7A1230"><circle cx="150" cy="140" r="9"/><circle cx="210" cy="126" r="9"/><circle cx="270" cy="114" r="9"/></g>
+  <g fill="#FFFFFF" opacity=".55"><circle cx="147" cy="137" r="2.5"/><circle cx="207" cy="123" r="2.5"/><circle cx="267" cy="111" r="2.5"/></g>
+  <path d="M290 98 q10 -16 24 -12 q-6 14 -24 12z" fill="#4C9A5B"/>
+</svg>

@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/clientes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cliente</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [routerLink]="['/clientes', id(), 'editar']" aria-label="Editar cliente">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando() && !cliente()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar()">Reintentar</ion-button>
+      </div>
+    }
+
+    @if (cliente(); as c) {
+      <div class="app-state">
+        <h2>{{ c.nombre }}</h2>
+        <p>Cliente desde el {{ c.fecha_registro }}</p>
+      </div>
+
+      <ion-list class="app-list">
+        <ion-item class="app-card" lines="none">
+          <ion-label class="ion-text-wrap">
+            <p><ion-icon name="call-outline"></ion-icon> {{ c.telefono }}</p>
+            <p><ion-icon name="mail-outline"></ion-icon> {{ c.email || 'Sin correo' }}</p>
+            <p><ion-icon name="location-outline"></ion-icon> {{ c.direccion || 'Sin dirección' }}</p>
+            <span class="app-chip">{{ c.pedidos_count ?? 0 }} pedidos</span>
+            <span class="app-chip">Compras entregadas: {{ totalComprado() | currency: 'MXN' : 'symbol-narrow' }}</span>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" [routerLink]="['/pedidos/nuevo']" [queryParams]="{ cliente: c.id }">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon> Nuevo pedido para este cliente
+      </ion-button>
+
+      <h2 class="titulo-seccion"><ion-icon name="receipt-outline"></ion-icon> Historial de pedidos</h2>
+      @if ((c.pedidos ?? []).length === 0) {
+        <p class="app-state">Este cliente todavía no tiene pedidos.</p>
+      }
+      <ion-list class="app-list">
+        @for (pedido of c.pedidos ?? []; track pedido.id) {
+          <ion-item class="app-card" lines="none" button detail [routerLink]="['/pedidos', pedido.id]">
+            <ion-label class="ion-text-wrap">
+              <h2>{{ pedido.folio }} · {{ pedido.total | currency: 'MXN' : 'symbol-narrow' }}</h2>
+              <p>Registrado {{ pedido.fecha_registro }} · Entrega {{ pedido.fecha_entrega }}</p>
+              <p>
+                @for (d of pedido.detalles ?? []; track d.id; let ultimo = $last) {
+                  {{ d.cantidad }} × {{ d.producto?.nombre }}{{ ultimo ? '' : ', ' }}
+                }
+              </p>
+              <span class="estado-chip" [class]="'estado-' + pedido.estado">{{ pedido.estado | textoEstado }}</span>
+            </ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    }
+  </div>
+</ion-content>

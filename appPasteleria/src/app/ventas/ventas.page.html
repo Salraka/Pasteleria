@@ -1,0 +1,158 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Historial de ventas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container-ancho">
+    <!-- Periodo -->
+    <div class="fila-filtros" role="group" aria-label="Periodo">
+      <button type="button" class="filtro" (click)="rango(1)">Hoy</button>
+      <button type="button" class="filtro" (click)="rango(7)">7 días</button>
+      <button type="button" class="filtro" (click)="rango(30)">30 días</button>
+      <button type="button" class="filtro" (click)="rango(90)">90 días</button>
+    </div>
+    <div class="app-stats">
+      <ion-item class="app-field" lines="none">
+        <ion-input label="Desde" labelPlacement="stacked" fill="outline" type="date" [(ngModel)]="desde"></ion-input>
+      </ion-item>
+      <ion-item class="app-field" lines="none">
+        <ion-input label="Hasta" labelPlacement="stacked" fill="outline" type="date" [(ngModel)]="hasta"></ion-input>
+      </ion-item>
+    </div>
+    <ion-button expand="block" class="ion-margin-top" (click)="consultar()" [disabled]="cargando()">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon> Consultar
+    </ion-button>
+
+    @if (cargando() && !reporte()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+      </div>
+    }
+
+    @if (reporte(); as r) {
+      <h2 class="titulo-seccion"><ion-icon name="bar-chart-outline"></ion-icon> Del {{ r.desde }} al {{ r.hasta }}</h2>
+      <div class="app-stats">
+        <div class="app-stat">
+          <ion-icon name="cash-outline" aria-hidden="true"></ion-icon>
+          <strong>{{ r.resumen.total_ventas | currency: 'MXN' : 'symbol-narrow' }}</strong>
+          <span>Total de ventas</span>
+        </div>
+        <div class="app-stat">
+          <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          <strong>{{ r.resumen.pedidos_entregados }}</strong>
+          <span>Pedidos entregados · ticket promedio {{ r.resumen.ticket_promedio | currency: 'MXN' : 'symbol-narrow' }}</span>
+        </div>
+        <div class="app-stat">
+          <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+          <strong>{{ r.resumen.productos_vendidos }}</strong>
+          <span>Productos vendidos</span>
+        </div>
+        <div class="app-stat">
+          <ion-icon name="close-circle" aria-hidden="true"></ion-icon>
+          <strong>{{ r.resumen.pedidos_cancelados }}</strong>
+          <span>Pedidos cancelados · descuentos {{ r.resumen.total_descuentos | currency: 'MXN' : 'symbol-narrow' }}</span>
+        </div>
+      </div>
+
+      <!-- Ventas por fecha -->
+      <h2 class="titulo-seccion"><ion-icon name="calendar-outline"></ion-icon> Ventas por fecha</h2>
+      @if (r.por_fecha.length === 0) {
+        <p class="app-state">No hubo entregas en este periodo.</p>
+      } @else {
+        <table class="tabla">
+          <thead>
+            <tr><th>Fecha</th><th class="num">Pedidos</th><th class="num">Total</th><th style="width: 40%"></th></tr>
+          </thead>
+          <tbody>
+            @for (dia of r.por_fecha; track dia.fecha) {
+              <tr>
+                <td>{{ dia.fecha }}</td>
+                <td class="num">{{ dia.pedidos }}</td>
+                <td class="num">{{ dia.total | currency: 'MXN' : 'symbol-narrow' }}</td>
+                <td><div class="barra" [style.width.%]="porcentaje(dia.total, maxDia())"></div></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <!-- Productos más vendidos -->
+      <h2 class="titulo-seccion"><ion-icon name="sparkles-outline"></ion-icon> Productos más vendidos</h2>
+      @if (r.mas_vendidos.length === 0) {
+        <p class="app-state">Sin productos vendidos en este periodo.</p>
+      } @else {
+        <table class="tabla">
+          <thead>
+            <tr><th>Producto</th><th class="num">Piezas</th><th class="num">Importe</th><th style="width: 30%"></th></tr>
+          </thead>
+          <tbody>
+            @for (p of r.mas_vendidos; track p.producto_id) {
+              <tr>
+                <td>
+                  <img appRespaldo [src]="p.imagen | imagen" alt="" width="36" height="27" style="vertical-align: middle; border-radius: 6px; margin-right: 6px" />
+                  {{ p.nombre }}
+                </td>
+                <td class="num">{{ p.cantidad }}</td>
+                <td class="num">{{ p.importe | currency: 'MXN' : 'symbol-narrow' }}</td>
+                <td><div class="barra" [style.width.%]="porcentaje(p.cantidad, maxProducto())"></div></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <!-- Pedidos entregados -->
+      <h2 class="titulo-seccion"><ion-icon name="checkmark-circle"></ion-icon> Pedidos entregados</h2>
+      @if (r.entregados.length === 0) {
+        <p class="app-state">Sin entregas en este periodo.</p>
+      } @else {
+        <table class="tabla">
+          <thead>
+            <tr><th>Folio</th><th>Cliente</th><th>Entregado</th><th class="num">Total</th></tr>
+          </thead>
+          <tbody>
+            @for (p of r.entregados; track p.id) {
+              <tr [routerLink]="['/pedidos', p.id]" style="cursor: pointer">
+                <td>{{ p.folio }}</td>
+                <td>{{ p.cliente?.nombre }}</td>
+                <td>{{ p.entregado_at | date: 'dd/MM/yyyy' }}</td>
+                <td class="num">{{ p.total | currency: 'MXN' : 'symbol-narrow' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+
+      <!-- Pedidos cancelados -->
+      <h2 class="titulo-seccion"><ion-icon name="close-circle"></ion-icon> Pedidos cancelados</h2>
+      @if (r.cancelados.length === 0) {
+        <p class="app-state">Sin cancelaciones en este periodo.</p>
+      } @else {
+        <table class="tabla">
+          <thead>
+            <tr><th>Folio</th><th>Cliente</th><th>Cancelado</th><th class="num">Total</th></tr>
+          </thead>
+          <tbody>
+            @for (p of r.cancelados; track p.id) {
+              <tr [routerLink]="['/pedidos', p.id]" style="cursor: pointer">
+                <td>{{ p.folio }}</td>
+                <td>{{ p.cliente?.nombre }}</td>
+                <td>{{ p.cancelado_at | date: 'dd/MM/yyyy' }}</td>
+                <td class="num">{{ p.total | currency: 'MXN' : 'symbol-narrow' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    }
+  </div>
+</ion-content>

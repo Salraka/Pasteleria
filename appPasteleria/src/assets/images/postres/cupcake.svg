@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Cupcake">
+  <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE3E9"/><stop offset="1" stop-color="#FFF5E9"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#f)"/>
+  <circle cx="70" cy="70" r="40" fill="#FFFFFF" opacity=".6"/><circle cx="340" cy="230" r="45" fill="#EAD7C3" opacity=".6"/>
+  <ellipse cx="200" cy="262" rx="80" ry="10" fill="#EAD7C3"/>
+  <!-- capacillo -->
+  <path d="M140 160 h120 l-16 100 h-88z" fill="#C76D85"/>
+  <g stroke="#F4B8C5" stroke-width="5"><line x1="160" y1="162" x2="168" y2="258"/><line x1="185" y1="162" x2="188" y2="258"/><line x1="215" y1="162" x2="212" y2="258"/><line x1="240" y1="162" x2="232" y2="258"/></g>
+  <!-- betún -->
+  <path d="M128 165 q-6 -30 30 -34 q-4 -34 42 -34 q46 0 42 34 q36 4 30 34 q-72 14 -144 0z" fill="#F4B8C5"/>
+  <path d="M150 140 q20 -14 50 -12 q30 -2 50 12" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M170 110 q30 -16 60 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+  <!-- chispas -->
+  <g stroke-width="5" stroke-linecap="round"><line x1="150" y1="150" x2="158" y2="146" stroke="#6B4226"/><line x1="185" y1="122" x2="190" y2="130" stroke="#FFFFFF"/><line x1="225" y1="118" x2="232" y2="122" stroke="#6B4226"/><line x1="245" y1="152" x2="250" y2="144" stroke="#FFFFFF"/><line x1="205" y1="148" x2="212" y2="152" stroke="#6B4226"/></g>
+  <circle cx="200" cy="88" r="12" fill="#B3203C"/><path d="M200 78 q4 -14 14 -16" stroke="#6B4226" stroke-width="3" fill="none"/>
+</svg>

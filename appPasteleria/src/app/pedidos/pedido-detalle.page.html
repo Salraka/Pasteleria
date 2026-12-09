@@ -1,0 +1,130 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pedidos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ pedido()?.folio ?? 'Pedido' }}</ion-title>
+    @if (pedido()?.estado === 'pendiente') {
+      <ion-buttons slot="end">
+        <ion-button [routerLink]="['/pedidos', id(), 'editar']" aria-label="Editar pedido">
+          <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando() && !pedido()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar()">Reintentar</ion-button>
+      </div>
+    }
+
+    @if (pedido(); as p) {
+      <div class="app-state">
+        <span class="estado-chip" [class]="'estado-' + p.estado">{{ p.estado | textoEstado }}</span>
+        <h2>{{ p.cliente?.nombre }}</h2>
+        <p>
+          <ion-icon name="call-outline"></ion-icon> {{ p.cliente?.telefono }}<br />
+          Registrado el {{ p.fecha_registro }} · Entrega programada {{ p.fecha_entrega }}<br />
+          Pago: {{ p.metodo_pago | textoEstado }}
+          @if (p.promocion) {
+            · Promoción: {{ p.promocion.titulo }}
+          }
+        </p>
+        @if (p.entregado_at) {
+          <p><strong>Entregado:</strong> {{ p.entregado_at | date: 'dd/MM/yyyy HH:mm' }}</p>
+        }
+        @if (p.cancelado_at) {
+          <p><strong>Cancelado:</strong> {{ p.cancelado_at | date: 'dd/MM/yyyy HH:mm' }}</p>
+        }
+        @if (p.observaciones) {
+          <p><em>{{ p.observaciones }}</em></p>
+        }
+      </div>
+
+      <!-- Avance del pedido -->
+      @if (abierto()) {
+        <h2 class="titulo-seccion"><ion-icon name="time-outline"></ion-icon> Avance</h2>
+        <div class="fila-filtros" role="group" aria-label="Estado del pedido">
+          @for (paso of pasos; track paso.valor) {
+            <button type="button" class="filtro" [class.activo]="p.estado === paso.valor" [disabled]="procesando()" (click)="cambiarEstado(paso.valor)">
+              {{ paso.texto }}
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Productos -->
+      <h2 class="titulo-seccion"><ion-icon name="receipt-outline"></ion-icon> Productos</h2>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th class="num">Cant.</th>
+            <th class="num">Precio</th>
+            <th class="num">Importe</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of p.detalles ?? []; track d.id) {
+            <tr>
+              <td>{{ d.producto?.nombre }}</td>
+              <td class="num">{{ d.cantidad }}</td>
+              <td class="num">{{ d.precio_unitario | currency: 'MXN' : 'symbol-narrow' }}</td>
+              <td class="num">{{ d.subtotal | currency: 'MXN' : 'symbol-narrow' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="totales">
+        <div><span>Subtotal</span><span>{{ p.subtotal | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+        @if (p.descuento > 0) {
+          <div><span>Descuento ({{ p.descuento_porcentaje }}%)</span><span>-{{ p.descuento | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+        }
+        <div class="total"><span>Total</span><span>{{ p.total | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+      </div>
+
+      <!-- Acciones -->
+      @if (abierto()) {
+        <ion-button expand="block" color="success" class="ion-margin-top" [disabled]="procesando()" (click)="confirmarEntrega()">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon> Confirmar entrega
+        </ion-button>
+        @if (p.estado === 'pendiente') {
+          <ion-button expand="block" fill="outline" [routerLink]="['/pedidos', p.id, 'editar']">
+            <ion-icon slot="start" name="create-outline"></ion-icon> Modificar pedido
+          </ion-button>
+        }
+        <ion-button expand="block" fill="clear" color="danger" [disabled]="procesando()" (click)="confirmarCancelacion()">
+          <ion-icon slot="start" name="close-circle"></ion-icon> Cancelar pedido
+        </ion-button>
+      } @else if (p.estado === 'cancelado') {
+        <ion-button expand="block" fill="clear" color="danger" class="ion-margin-top" [disabled]="procesando()" (click)="confirmarBorrado()">
+          <ion-icon slot="start" name="trash"></ion-icon> Eliminar pedido cancelado
+        </ion-button>
+      } @else {
+        <p class="app-state">Pedido entregado: forma parte del historial de ventas y ya no se puede modificar.</p>
+      }
+
+      <h2 class="titulo-seccion"><ion-icon name="sparkles-outline"></ion-icon> Así se ve el pedido</h2>
+      <div class="app-grid">
+        @for (d of p.detalles ?? []; track d.id) {
+          <article class="producto-card" [routerLink]="['/productos', d.producto_id, 'editar']">
+            <img appRespaldo [src]="d.producto?.imagen | imagen" [alt]="d.producto?.nombre ?? ''" />
+            <div class="cuerpo">
+              <h3>{{ d.cantidad }} × {{ d.producto?.nombre }}</h3>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</ion-content>

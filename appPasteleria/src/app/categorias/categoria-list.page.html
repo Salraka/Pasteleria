@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar(1)">Reintentar</ion-button>
+      </div>
+    } @else if (!cargando() && items().length === 0) {
+      <p class="app-state">No hay categorías todavía.</p>
+    }
+
+    <ion-list class="app-list">
+      @for (categoria of items(); track categoria.id) {
+        <ion-item class="app-card" lines="none" button detail [routerLink]="['/categorias', categoria.id, 'editar']">
+          <ion-label class="ion-text-wrap">
+            <h2>{{ categoria.nombre }}</h2>
+            @if (categoria.descripcion) {
+              <p>{{ categoria.descripcion }}</p>
+            }
+            <span class="app-chip">{{ categoria.productos_count ?? 0 }} productos</span>
+          </ion-label>
+          <ion-button slot="end" fill="clear" color="danger" aria-label="Eliminar categoría" (click)="confirmarBorrado(categoria, $event)">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      }
+    </ion-list>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/categorias/nuevo" aria-label="Nueva categoría">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-paginador [pagination]="pagination()" [cargando]="cargando()" (anterior)="anterior()" (siguiente)="siguiente()" />

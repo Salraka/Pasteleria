@@ -1,0 +1,131 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Dulce Encanto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="app-container-ancho">
+    <!-- Banner de bienvenida -->
+    <section class="banner">
+      <div class="texto">
+        <h1>¡Te damos la bienvenida a Dulce Encanto!</h1>
+        <p>Pasteles y postres artesanales hechos con amor. Administra pedidos, productos y promociones en un solo lugar.</p>
+      </div>
+    </section>
+
+    @if (cargando() && !resumen()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar()">Reintentar</ion-button>
+      </div>
+    }
+
+    @if (resumen(); as r) {
+      <!-- Indicadores -->
+      <h2 class="titulo-seccion"><ion-icon name="sparkles-outline"></ion-icon> Resumen</h2>
+      <div class="app-stats">
+        <a class="app-stat" routerLink="/productos">
+          <ion-icon name="cafe-outline" aria-hidden="true"></ion-icon>
+          <strong>{{ r.totales.productos }}</strong>
+          <span>Productos registrados</span>
+        </a>
+        <a class="app-stat" routerLink="/clientes">
+          <ion-icon name="people-outline" aria-hidden="true"></ion-icon>
+          <strong>{{ r.totales.clientes }}</strong>
+          <span>Clientes</span>
+        </a>
+        <a class="app-stat" routerLink="/pedidos">
+          <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+          <strong>{{ r.totales.pedidos_pendientes }}</strong>
+          <span>Pedidos pendientes</span>
+        </a>
+        <a class="app-stat" routerLink="/ventas">
+          <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          <strong>{{ r.totales.pedidos_entregados }}</strong>
+          <span>Pedidos entregados · {{ r.totales.ventas_mes | currency: 'MXN' : 'symbol-narrow' }} este mes</span>
+        </a>
+      </div>
+    }
+
+    <!-- Accesos rápidos -->
+    <h2 class="titulo-seccion"><ion-icon name="grid-outline"></ion-icon> Accesos rápidos</h2>
+    <div class="accesos">
+      @for (acceso of accesos; track acceso.url) {
+        <a class="acceso" [routerLink]="acceso.url">
+          <ion-icon [name]="acceso.icono" aria-hidden="true"></ion-icon>
+          {{ acceso.titulo }}
+        </a>
+      }
+    </div>
+
+    @if (resumen(); as r) {
+      <!-- Promociones vigentes -->
+      <h2 class="titulo-seccion"><ion-icon name="pricetags-outline"></ion-icon> Promociones disponibles</h2>
+      @if (r.promociones.length === 0) {
+        <p class="app-state">No hay promociones vigentes hoy.</p>
+      } @else {
+        <div class="carrusel">
+          @for (promo of r.promociones; track promo.id) {
+            <article class="producto-card" [routerLink]="['/promociones', promo.id, 'editar']">
+              <img appRespaldo [src]="promo.imagen | imagen" [alt]="promo.titulo" />
+              <span class="descuento">-{{ promo.descuento }}%</span>
+              <div class="cuerpo">
+                <h3>{{ promo.titulo }}</h3>
+                <small>{{ promo.descripcion }}</small>
+                <small>Hasta el {{ promo.fecha_fin }}</small>
+              </div>
+            </article>
+          }
+        </div>
+      }
+
+      <!-- Productos destacados -->
+      <h2 class="titulo-seccion"><ion-icon name="sparkles-outline"></ion-icon> Productos destacados</h2>
+      <div class="app-grid">
+        @for (producto of r.destacados; track producto.id) {
+          <article class="producto-card" [routerLink]="['/productos', producto.id, 'editar']">
+            <img appRespaldo [src]="producto.imagen | imagen" [alt]="producto.nombre" />
+            <div class="cuerpo">
+              <h3>{{ producto.nombre }}</h3>
+              <small>{{ producto.categoria?.nombre }}</small>
+              <div class="pie-card">
+                <span class="precio">{{ producto.precio | currency: 'MXN' : 'symbol-narrow' }}</span>
+                <small>{{ producto.existencias }} disp.</small>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+
+      <!-- Próximas entregas -->
+      <h2 class="titulo-seccion"><ion-icon name="bag-handle-outline"></ion-icon> Próximas entregas</h2>
+      @if (r.proximas_entregas.length === 0) {
+        <p class="app-state">No hay pedidos por entregar.</p>
+      } @else {
+        <ion-list class="app-list">
+          @for (pedido of r.proximas_entregas; track pedido.id) {
+            <ion-item class="app-card" lines="none" button detail [routerLink]="['/pedidos', pedido.id]">
+              <ion-label class="ion-text-wrap">
+                <h2>{{ pedido.folio }} · {{ pedido.cliente?.nombre }}</h2>
+                <p>Entrega {{ pedido.fecha_entrega }} · {{ pedido.total | currency: 'MXN' : 'symbol-narrow' }}</p>
+                <span class="estado-chip" [class]="'estado-' + pedido.estado">{{ pedido.estado | textoEstado }}</span>
+              </ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      }
+    }
+  </div>
+</ion-content>

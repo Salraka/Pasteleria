@@ -1,0 +1,781 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Estilos que se aplican a toda la aplicación. Los colores y medidas vienen de
+ * theme/variables.scss. https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Tipografías con licencia libre (OFL), instaladas con npm: funcionan sin internet. */
+@import "@fontsource/nunito/400.css";
+@import "@fontsource/nunito/600.css";
+@import "@fontsource/nunito/700.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Modo oscuro: sigue el tema del sistema operativo. */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ------------------------------------------------------------------------
+ * Clases de la aplicación (las pantallas solo usan estas):
+ *   .app-container / .app-container-ancho   contenedor centrado
+ *   .app-card          tarjeta de listado (ion-item)
+ *   .app-chip          etiqueta pequeña
+ *   .estado-chip       etiqueta de color del estado de un pedido
+ *   .app-field         campo de formulario
+ *   .app-field-error / .app-form-error   mensajes de error
+ *   .app-state         bloque centrado para carga, vacío, error y no encontrado
+ *   .app-grid / .producto-card           catálogo en tarjetas con imagen
+ *   .app-stats / .app-stat               indicadores numéricos
+ * ------------------------------------------------------------------------ */
+
+body {
+  font-size: var(--app-font-size);
+}
+
+h1, h2, h3, .titulo-seccion, ion-title {
+  font-family: var(--app-font-title);
+}
+
+/* Encabezado: barra rosa oscuro con texto blanco. */
+ion-header ion-toolbar {
+  --background: var(--app-accent);
+  --color: var(--app-on-accent);
+  --border-width: 0;
+}
+
+ion-header ion-back-button,
+ion-header ion-button,
+ion-header ion-menu-button {
+  --color: var(--app-on-accent);
+}
+
+ion-title {
+  font-size: var(--app-font-size-title);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+/* Pie (paginación). */
+ion-footer {
+  --ion-toolbar-color: var(--app-accent-text);
+}
+
+ion-footer ion-toolbar {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --border-color: var(--app-border);
+  --border-width: 1px 0 0 0;
+}
+
+ion-footer ion-title {
+  font-family: var(--app-font);
+  font-size: var(--app-font-size-small);
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+ion-footer ion-button.button-disabled {
+  --ion-toolbar-color: var(--app-text-disabled);
+  --color: var(--app-text-disabled);
+  opacity: 1;
+  font-weight: 500;
+}
+
+ion-header,
+ion-footer,
+ion-header::after,
+ion-footer::before {
+  box-shadow: none;
+  background-image: none;
+}
+
+/* Botones: forma de píldora, sin mayúsculas forzadas. */
+ion-button {
+  --border-radius: var(--app-radius-pill);
+  --box-shadow: none;
+  text-transform: none;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+ion-footer ion-button,
+ion-button[fill='clear'] {
+  --color: var(--app-accent-text);
+}
+
+ion-button[fill='clear'][color='danger'] {
+  --color: var(--app-danger);
+}
+
+ion-button[fill='outline'] {
+  --border-color: var(--app-accent);
+  --color: var(--app-accent-text);
+}
+
+ion-content ion-button:not([fill]),
+ion-content ion-button[fill='solid'] {
+  --background: var(--app-accent);
+  --background-hover: var(--app-accent-strong);
+  --background-focused: var(--app-accent-strong);
+  --background-activated: var(--app-accent-strong);
+  --color: var(--app-on-accent);
+}
+
+ion-content ion-button[color='success']:not([fill]) {
+  --background: var(--app-success);
+  --background-activated: var(--app-success);
+  --background-hover: var(--app-success);
+}
+
+ion-content ion-button[color='danger']:not([fill]) {
+  --background: var(--app-danger);
+  --background-activated: var(--app-danger);
+  --background-hover: var(--app-danger);
+}
+
+/* Botón flotante "+". */
+ion-fab-button {
+  --background: var(--app-accent);
+  --background-activated: var(--app-accent-strong);
+  --color: var(--app-on-accent);
+  --box-shadow: var(--app-fab-shadow);
+}
+
+/* Contenido centrado. */
+.app-container {
+  max-width: var(--app-content-max-width);
+  margin: 0 auto;
+  padding: var(--app-space-3);
+  padding-bottom: 88px; /* espacio para el botón flotante */
+}
+
+.app-container-ancho {
+  max-width: var(--app-wide-max-width);
+  margin: 0 auto;
+  padding: var(--app-space-3);
+  padding-bottom: 88px;
+}
+
+.titulo-seccion {
+  margin: var(--app-space-4) 0 var(--app-space-2);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--app-title);
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-2);
+}
+
+.titulo-seccion ion-icon {
+  color: var(--app-accent-text);
+}
+
+/* Tarjetas de listado. */
+ion-list.app-list {
+  background: transparent;
+  padding: 0;
+}
+
+ion-item.app-card {
+  --background: var(--app-surface);
+  --border-radius: var(--app-radius);
+  --padding-start: var(--app-space-3);
+  --inner-padding-end: var(--app-space-2);
+  --inner-border-width: 0;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  margin-bottom: var(--app-space-3);
+}
+
+ion-item.app-card h2 {
+  font-family: var(--app-font);
+  font-size: var(--app-font-size);
+  font-weight: 700;
+  color: var(--app-title);
+}
+
+ion-item.app-card p {
+  color: var(--app-text-muted);
+  font-size: var(--app-font-size-small);
+}
+
+ion-item.app-card ion-thumbnail {
+  --border-radius: 14px;
+  width: 64px;
+  height: 64px;
+}
+
+.app-chip {
+  display: inline-block;
+  margin-top: var(--app-space-2);
+  margin-right: var(--app-space-1);
+  padding: 2px var(--app-space-2);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-accent-soft);
+  color: var(--app-accent-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.app-chip.neutro {
+  background: var(--app-border);
+  color: var(--app-text);
+}
+
+.precio {
+  font-weight: 800;
+  color: var(--app-title);
+}
+
+/* Etiquetas de estado de pedido y de producto. */
+.estado-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--app-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.estado-pendiente { background: var(--estado-pendiente-bg); color: var(--estado-pendiente); }
+.estado-en_preparacion { background: var(--estado-preparacion-bg); color: var(--estado-preparacion); }
+.estado-listo { background: var(--estado-listo-bg); color: var(--estado-listo); }
+.estado-entregado, .estado-disponible { background: var(--estado-entregado-bg); color: var(--estado-entregado); }
+.estado-cancelado, .estado-agotado { background: var(--estado-cancelado-bg); color: var(--estado-cancelado); }
+.estado-descontinuado { background: var(--app-border); color: var(--app-text-muted); }
+
+/* Campos de formulario. */
+ion-item.app-field {
+  --background: transparent;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --inner-border-width: 0;
+  --overflow: visible;
+  overflow: visible;
+  margin-top: var(--app-space-3);
+}
+
+ion-item.app-field::part(native) {
+  overflow: visible;
+}
+
+ion-input,
+ion-textarea,
+ion-select {
+  --background: var(--app-surface);
+  --border-color: var(--app-border);
+  --border-radius: var(--app-radius-field);
+  --highlight-color-focused: var(--app-accent);
+  --color: var(--app-text);
+}
+
+ion-searchbar.app-buscador {
+  --background: var(--app-surface);
+  --border-radius: var(--app-radius-pill);
+  --box-shadow: var(--app-shadow);
+  --icon-color: var(--app-accent-text);
+  padding: 0 0 var(--app-space-2);
+}
+
+ion-segment.app-segmento {
+  --background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-pill);
+  margin-bottom: var(--app-space-3);
+}
+
+ion-segment.app-segmento ion-segment-button {
+  --indicator-color: var(--app-accent);
+  --color: var(--app-text-muted);
+  --color-checked: var(--app-on-accent);
+  --border-radius: var(--app-radius-pill);
+  text-transform: none;
+  font-weight: 700;
+  min-width: auto;
+}
+
+.fila-filtros {
+  display: flex;
+  gap: var(--app-space-2);
+  overflow-x: auto;
+  padding-bottom: var(--app-space-2);
+  margin-bottom: var(--app-space-2);
+}
+
+.filtro {
+  flex: 0 0 auto;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text);
+  padding: 6px 14px;
+  border-radius: var(--app-radius-pill);
+  font: inherit;
+  font-size: var(--app-font-size-small);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtro.activo {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-on-accent);
+}
+
+/* Mensajes de error. */
+.app-field-error {
+  display: block;
+  margin-top: var(--app-space-1);
+  font-size: var(--app-font-size-small);
+  color: var(--app-danger);
+}
+
+.app-form-error {
+  margin: var(--app-space-3) 0 0;
+  font-size: var(--app-font-size-small);
+  color: var(--app-danger);
+}
+
+/* Estados: cargando, vacío, error y no encontrado. */
+.app-state {
+  text-align: center;
+  padding: var(--app-space-4) var(--app-space-3);
+  color: var(--app-text-muted);
+}
+
+.app-state h2 {
+  margin: 0 0 var(--app-space-2);
+  font-size: var(--app-font-size-title);
+  font-weight: 700;
+  color: var(--app-title);
+}
+
+.app-state img {
+  width: 140px;
+  max-width: 60%;
+  margin-bottom: var(--app-space-2);
+}
+
+/* Catálogo: rejilla de tarjetas con imagen. */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--app-space-3);
+}
+
+@media (min-width: 768px) {
+  .app-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+.producto-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.producto-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(107, 66, 38, 0.16);
+}
+
+.producto-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--app-crema);
+}
+
+.producto-card .cuerpo {
+  padding: var(--app-space-2) var(--app-space-3) var(--app-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.producto-card .cuerpo h3 {
+  margin: 0;
+  font-family: var(--app-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--app-title);
+  line-height: 1.25;
+}
+
+.producto-card .cuerpo small {
+  color: var(--app-text-muted);
+}
+
+.producto-card .pie-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: var(--app-space-2);
+}
+
+.producto-card .acciones {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--app-border);
+}
+
+.producto-card .estado-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.producto-card .descuento {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--app-chocolate);
+  color: #fff;
+  font-weight: 800;
+  border-radius: var(--app-radius-pill);
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.producto-card.inactiva img {
+  filter: grayscale(0.7);
+  opacity: 0.7;
+}
+
+/* Indicadores numéricos. */
+.app-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--app-space-3);
+}
+
+@media (min-width: 768px) {
+  .app-stats { grid-template-columns: repeat(4, 1fr); }
+}
+
+.app-stat {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  padding: var(--app-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-stat ion-icon {
+  font-size: 1.6rem;
+  color: var(--app-accent-text);
+  background: var(--app-accent-soft);
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: var(--app-space-1);
+}
+
+.app-stat strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--app-title);
+}
+
+.app-stat span {
+  font-size: var(--app-font-size-small);
+  color: var(--app-text-muted);
+}
+
+/* Banner de la pantalla de inicio. */
+.banner {
+  position: relative;
+  border-radius: var(--app-radius);
+  overflow: hidden;
+  min-height: 180px;
+  background: url('/assets/images/banner.svg') center / cover no-repeat, var(--app-rosa);
+  box-shadow: var(--app-shadow);
+  display: flex;
+  align-items: center;
+}
+
+.banner .texto {
+  padding: var(--app-space-4);
+  max-width: 60%;
+  color: #4a2a18;
+}
+
+.banner h1 {
+  margin: 0 0 var(--app-space-1);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #4a2a18;
+}
+
+.banner p {
+  margin: 0;
+  font-size: var(--app-font-size-small);
+}
+
+@media (min-width: 768px) {
+  .banner { min-height: 240px; }
+  .banner h1 { font-size: 2.4rem; }
+  .banner p { font-size: 1rem; }
+}
+
+/* Carrusel horizontal (promociones y destacados). */
+.carrusel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(220px, 1fr);
+  gap: var(--app-space-3);
+  overflow-x: auto;
+  padding-bottom: var(--app-space-2);
+  scroll-snap-type: x mandatory;
+}
+
+.carrusel > * {
+  scroll-snap-align: start;
+}
+
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--app-space-2);
+}
+
+@media (min-width: 768px) {
+  .accesos { grid-template-columns: repeat(6, 1fr); }
+}
+
+.acceso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--app-space-1);
+  padding: var(--app-space-3) var(--app-space-1);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  color: var(--app-text);
+  text-decoration: none;
+  font-size: var(--app-font-size-small);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.acceso ion-icon {
+  font-size: 1.7rem;
+  color: var(--app-accent-text);
+}
+
+/* Selector de imagen en los formularios. */
+.selector-imagen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--app-space-2);
+  margin-top: var(--app-space-2);
+}
+
+.selector-imagen button {
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--app-surface);
+  cursor: pointer;
+}
+
+.selector-imagen button.activo {
+  border-color: var(--app-accent);
+}
+
+.selector-imagen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.etiqueta-campo {
+  display: block;
+  margin-top: var(--app-space-3);
+  font-size: var(--app-font-size-small);
+  font-weight: 700;
+  color: var(--app-text-muted);
+}
+
+/* Líneas de un pedido y totales. */
+.linea-pedido {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  padding: var(--app-space-2) var(--app-space-3) var(--app-space-3);
+  margin-top: var(--app-space-3);
+}
+
+/* En celular: el producto ocupa un renglón y la cantidad con el botón de quitar, el siguiente. */
+.linea-pedido .fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--app-space-2);
+  align-items: flex-end;
+}
+
+.linea-pedido .fila > :first-child {
+  flex: 1 1 100%;
+}
+
+.linea-pedido .cantidad {
+  flex: 1;
+}
+
+@media (min-width: 576px) {
+  .linea-pedido .fila > :first-child { flex: 1 1 auto; }
+  .linea-pedido .cantidad { flex: 0 0 130px; }
+}
+
+.linea-pedido small {
+  display: block;
+  margin-top: var(--app-space-1);
+  color: var(--app-text-muted);
+}
+
+.totales {
+  margin-top: var(--app-space-3);
+  background: var(--app-accent-soft);
+  border-radius: var(--app-radius);
+  padding: var(--app-space-3);
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.totales .total {
+  margin-top: var(--app-space-1);
+  padding-top: var(--app-space-2);
+  border-top: 1px dashed var(--app-accent);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--app-title);
+}
+
+/* Tabla sencilla (detalle de pedido y reportes). */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--app-surface);
+  border-radius: var(--app-radius);
+  overflow: hidden;
+  box-shadow: var(--app-shadow);
+  font-size: var(--app-font-size-small);
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.tabla th {
+  background: var(--app-accent-soft);
+  color: var(--app-title);
+}
+
+.tabla td.num,
+.tabla th.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.barra {
+  height: 10px;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-rosa);
+  min-width: 4px;
+}
+
+/* Menú lateral. */
+ion-menu ion-content {
+  --background: var(--app-bg);
+}
+
+.menu-cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--app-space-3);
+  padding: calc(var(--app-space-4) + var(--ion-safe-area-top, 0px)) var(--app-space-3) var(--app-space-3);
+  background: linear-gradient(135deg, var(--app-rosa), var(--app-accent));
+  color: #fff;
+}
+
+.menu-cabecera img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.menu-cabecera h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.menu-cabecera p {
+  margin: 0;
+  font-size: var(--app-font-size-small);
+  opacity: 0.95;
+}
+
+ion-list.app-menu {
+  background: transparent;
+  padding: var(--app-space-2);
+}
+
+ion-list.app-menu ion-item {
+  --background: transparent;
+  --color: var(--app-text);
+  --border-radius: var(--app-radius-field);
+  margin-bottom: var(--app-space-1);
+  font-weight: 600;
+}
+
+ion-list.app-menu ion-item ion-icon {
+  color: var(--app-accent-text);
+}
+
+ion-list.app-menu ion-item.activo {
+  --background: var(--app-accent-soft);
+  --color: var(--app-accent-text);
+  font-weight: 800;
+}

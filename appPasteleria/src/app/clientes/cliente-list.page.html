@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    <ion-searchbar
+      class="app-buscador"
+      placeholder="Buscar por nombre o teléfono"
+      [(ngModel)]="buscar"
+      [debounce]="400"
+      (ionInput)="filtrar()"
+    ></ion-searchbar>
+
+    @if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar(1)">Reintentar</ion-button>
+      </div>
+    } @else if (!cargando() && items().length === 0) {
+      <p class="app-state">{{ buscar ? 'No hay clientes que coincidan con la búsqueda.' : 'No hay clientes todavía.' }}</p>
+    }
+
+    <ion-list class="app-list">
+      @for (cliente of items(); track cliente.id) {
+        <ion-item class="app-card" lines="none" button detail [routerLink]="['/clientes', cliente.id]">
+          <ion-label class="ion-text-wrap">
+            <h2>{{ cliente.nombre }}</h2>
+            <p><ion-icon name="call-outline"></ion-icon> {{ cliente.telefono }}</p>
+            @if (cliente.email) {
+              <p><ion-icon name="mail-outline"></ion-icon> {{ cliente.email }}</p>
+            }
+            <span class="app-chip">{{ cliente.pedidos_count ?? 0 }} pedidos</span>
+            <span class="app-chip neutro">Desde {{ cliente.fecha_registro }}</span>
+          </ion-label>
+          <ion-button slot="end" fill="clear" color="danger" aria-label="Eliminar cliente" (click)="confirmarBorrado(cliente, $event)">
+            <ion-icon slot="icon-only" name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      }
+    </ion-list>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/clientes/nuevo" aria-label="Nuevo cliente">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-paginador [pagination]="pagination()" [cargando]="cargando()" (anterior)="anterior()" (siguiente)="siguiente()" />

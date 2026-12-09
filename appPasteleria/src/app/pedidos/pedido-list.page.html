@@ -1,0 +1,67 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    <ion-segment class="app-segmento" [(ngModel)]="vista" (ionChange)="filtrar()" [scrollable]="true">
+      <ion-segment-button value="abiertos">Por entregar</ion-segment-button>
+      <ion-segment-button value="entregado">Entregados</ion-segment-button>
+      <ion-segment-button value="cancelado">Cancelados</ion-segment-button>
+      <ion-segment-button value="todos">Todos</ion-segment-button>
+    </ion-segment>
+
+    <ion-searchbar
+      class="app-buscador"
+      placeholder="Buscar por folio o cliente"
+      [(ngModel)]="buscar"
+      [debounce]="400"
+      (ionInput)="filtrar()"
+    ></ion-searchbar>
+
+    @if (cargando() && items().length === 0) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    }
+
+    @if (error(); as mensaje) {
+      <div class="app-state">
+        <p>{{ mensaje }}</p>
+        <ion-button (click)="cargar(1)">Reintentar</ion-button>
+      </div>
+    } @else if (!cargando() && items().length === 0) {
+      <p class="app-state">No hay pedidos en esta sección.</p>
+    }
+
+    <ion-list class="app-list">
+      @for (pedido of items(); track pedido.id) {
+        <ion-item class="app-card" lines="none" button detail [routerLink]="['/pedidos', pedido.id]">
+          <ion-label class="ion-text-wrap">
+            <h2>{{ pedido.folio }} · {{ pedido.cliente?.nombre }}</h2>
+            <p>
+              <ion-icon name="calendar-outline"></ion-icon> Entrega {{ pedido.fecha_entrega }} ·
+              {{ piezas(pedido) }} piezas · {{ pedido.metodo_pago | textoEstado }}
+            </p>
+            <span class="estado-chip" [class]="'estado-' + pedido.estado">{{ pedido.estado | textoEstado }}</span>
+            <span class="app-chip">{{ pedido.total | currency: 'MXN' : 'symbol-narrow' }}</span>
+            @if (pedido.descuento > 0) {
+              <span class="app-chip neutro">-{{ pedido.descuento_porcentaje }}%</span>
+            }
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/pedidos/nuevo" aria-label="Nuevo pedido">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
+
+<app-paginador [pagination]="pagination()" [cargando]="cargando()" (anterior)="anterior()" (siguiente)="siguiente()" />

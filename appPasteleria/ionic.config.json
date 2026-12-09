@@ -1,0 +1,7 @@
+{
+  "name": "appPasteleria",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

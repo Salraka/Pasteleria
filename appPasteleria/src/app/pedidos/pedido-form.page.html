@@ -1,0 +1,112 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pedidos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esEdicion() ? 'Editar pedido' : 'Nuevo pedido' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="app-container">
+    @if (cargando()) {
+      <div class="app-state"><ion-spinner></ion-spinner></div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+        <ion-item class="app-field" lines="none">
+          <ion-select label="Cliente" labelPlacement="stacked" fill="outline" placeholder="Elige un cliente" formControlName="cliente_id" interface="popover">
+            @for (c of clientes(); track c.id) {
+              <ion-select-option [value]="c.id">{{ c.nombre }} · {{ c.telefono }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.cliente_id" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-input label="Fecha programada de entrega" labelPlacement="stacked" fill="outline" type="date" formControlName="fecha_entrega"></ion-input>
+        </ion-item>
+        <app-field-error [control]="form.controls.fecha_entrega" />
+
+        <ion-item class="app-field" lines="none">
+          <ion-select label="Método de pago" labelPlacement="stacked" fill="outline" formControlName="metodo_pago" interface="popover">
+            <ion-select-option value="efectivo">Efectivo</ion-select-option>
+            <ion-select-option value="tarjeta">Tarjeta</ion-select-option>
+            <ion-select-option value="transferencia">Transferencia</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="app-field" lines="none">
+          <ion-select label="Promoción (opcional)" labelPlacement="stacked" fill="outline" formControlName="promocion_id" interface="popover">
+            <ion-select-option [value]="null">Sin promoción</ion-select-option>
+            @for (p of promociones(); track p.id) {
+              <ion-select-option [value]="p.id">{{ p.titulo }} (-{{ p.descuento }}%)</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+        <app-field-error [control]="form.controls.promocion_id" />
+
+        <!-- Productos del pedido -->
+        <h2 class="titulo-seccion"><ion-icon name="cafe-outline"></ion-icon> Productos</h2>
+        @if (opcionesProducto().length === 0) {
+          <p class="app-state">No hay productos con existencias para vender.</p>
+        }
+        <div formArrayName="productos">
+          @for (linea of lineas.controls; track linea; let i = $index) {
+            <div class="linea-pedido" [formGroupName]="i">
+              <div class="fila">
+                <ion-item class="app-field" lines="none">
+                  <ion-select label="Producto" labelPlacement="stacked" fill="outline" placeholder="Elige un producto" formControlName="producto_id" interface="popover">
+                    @for (p of opcionesProducto(); track p.id) {
+                      <ion-select-option [value]="p.id">{{ p.nombre }} · {{ p.precio | currency: 'MXN' : 'symbol-narrow' }}</ion-select-option>
+                    }
+                  </ion-select>
+                </ion-item>
+                <ion-item class="app-field cantidad" lines="none">
+                  <ion-input label="Cantidad" labelPlacement="stacked" fill="outline" type="number" min="1" step="1" formControlName="cantidad"></ion-input>
+                </ion-item>
+                <ion-button fill="clear" color="danger" aria-label="Quitar producto" [disabled]="lineas.length === 1" (click)="quitarLinea(i)">
+                  <ion-icon slot="icon-only" name="remove-circle-outline"></ion-icon>
+                </ion-button>
+              </div>
+              <app-field-error [control]="linea.controls.producto_id" />
+              <app-field-error [control]="linea.controls.cantidad" />
+              @if (productoDe(linea.value.producto_id); as p) {
+                <small>
+                  Disponibles: {{ disponibles(p.id) }} ·
+                  Importe: {{ p.precio * (linea.value.cantidad ?? 0) | currency: 'MXN' : 'symbol-narrow' }}
+                </small>
+              }
+            </div>
+          }
+        </div>
+        <app-field-error [control]="lineas" />
+
+        <ion-button fill="outline" expand="block" class="ion-margin-top" (click)="agregarLinea()">
+          <ion-icon slot="start" name="add"></ion-icon> Agregar otro producto
+        </ion-button>
+
+        <ion-item class="app-field" lines="none">
+          <ion-textarea label="Observaciones (opcional)" labelPlacement="stacked" fill="outline" placeholder="Ej. texto del pastel, decoración, alergias" formControlName="observaciones" [autoGrow]="true" rows="2"></ion-textarea>
+        </ion-item>
+        <app-field-error [control]="form.controls.observaciones" />
+
+        <!-- Vista previa de importes -->
+        <div class="totales">
+          <div><span>Subtotal</span><span>{{ importes().subtotal | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+          @if (importes().porcentaje > 0) {
+            <div><span>Descuento ({{ importes().porcentaje }}%)</span><span>-{{ importes().descuento | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+          }
+          <div class="total"><span>Total</span><span>{{ importes().total | currency: 'MXN' : 'symbol-narrow' }}</span></div>
+        </div>
+
+        @if (errorGeneral(); as mensaje) {
+          <p class="app-form-error">{{ mensaje }}</p>
+        }
+
+        <ion-button type="submit" expand="block" class="ion-margin-top" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : esEdicion() ? 'Guardar cambios' : 'Registrar pedido' }}
+        </ion-button>
+      </form>
+    }
+  </div>
+</ion-content>
